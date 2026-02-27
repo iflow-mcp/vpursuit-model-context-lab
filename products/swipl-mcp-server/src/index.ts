@@ -1,16 +1,16 @@
 /**
- * @vpursuit/swipl-mcp-server
+ * @iflow-mcp/vpursuit-swipl-mcp-server
  *
  * MCP Server orchestrator that loads and integrates plugins:
- * - @vpursuit/mcp-server-roots: Dynamic filesystem root discovery
- * - @vpursuit/mcp-server-prolog: SWI-Prolog knowledge base and query tools
+ * - mcp-server-roots: Dynamic filesystem root discovery
+ * - mcp-server-prolog: SWI-Prolog knowledge base and query tools
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { loadPlugins } from "@vpursuit/mcp-server-core";
-import { plugin as rootsPlugin } from "@vpursuit/mcp-server-roots";
-import { plugin as prologPlugin, prologInterface } from "@vpursuit/mcp-server-prolog";
+import { loadPlugins } from "./plugins/core/index.js";
+import { plugin as rootsPlugin } from "./plugins/roots/index.js";
+import { plugin as prologPlugin, prologInterface } from "./plugins/prolog/index.js";
 import { resolvePackageVersion } from "./meta.js";
 
 /**
@@ -18,10 +18,10 @@ import { resolvePackageVersion } from "./meta.js";
  *
  * Orchestrates multiple plugins to provide comprehensive Prolog and filesystem functionality:
  *
- * FROM @vpursuit/mcp-server-roots:
+ * FROM mcp-server-roots:
  * - roots_list: List filesystem roots for path validation
  *
- * FROM @vpursuit/mcp-server-prolog:
+ * FROM mcp-server-prolog:
  * - knowledge_base_load: Load Prolog files
  * - knowledge_base_load_library: Load safe Prolog library
  * - knowledge_base_assert: Add facts/rules
